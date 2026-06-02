@@ -5,6 +5,7 @@ export default function Header({
   removeFromCar,
   increseQuantity,
   decreseQuantity,
+  clearCar,
 }) {
   // state derivado
   const isEmpty = useMemo(() => car.length === 0, [car]);
@@ -21,7 +22,7 @@ export default function Header({
             <a href="index.html">
               <img
                 className="img-fluid"
-                src="./public/img/logo.svg"
+                src="/img/logo.svg"
                 alt="imagen logo"
               />
             </a>
@@ -97,7 +98,10 @@ export default function Header({
                     </p>
                   </>
                 )}
-                <button className="btn btn-dark w-100 mt-3 p-2">
+                <button
+                  className="btn btn-dark w-100 mt-3 p-2"
+                  onClick={() => clearCar()}
+                >
                   Vaciar Carrito
                 </button>
               </div>

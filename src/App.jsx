@@ -4,11 +4,21 @@ import Guitar from "./components/Guitar";
 import { db } from "./data/db";
 
 function App() {
+  const initialCar = () => {
+    const localStorageCar = localStorage.getItem("car");
+
+    return localStorageCar ? JSON.parse(localStorageCar) : [];
+  };
+
   const [data, setData] = useState(db);
-  const [car, setCar] = useState([]);
+  const [car, setCar] = useState(initialCar);
 
   const MAX_ITEMS = 5;
   const MIN_ITEMS = 1;
+
+  useEffect(() => {
+    localStorage.setItem("car", JSON.stringify(car));
+  }, [car]);
 
   function addToCar(item) {
     const itemExists = car.findIndex((guitar) => guitar.id === item.id);
@@ -59,6 +69,10 @@ function App() {
     setCar(updateCar);
   }
 
+  function clearCar() {
+    setCar([]);
+  }
+
   return (
     <>
       <Header
@@ -66,6 +80,7 @@ function App() {
         removeFromCar={removeFromCar}
         increseQuantity={increseQuantity}
         decreseQuantity={decreseQuantity}
+        clearCar={clearCar}
       />
 
       <main className="container-xl mt-5">
