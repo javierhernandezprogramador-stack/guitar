@@ -1,86 +1,30 @@
-import { useState, useEffect, use } from "react";
 import Header from "./components/Header";
 import Guitar from "./components/Guitar";
-import { db } from "./data/db";
+import { useCart } from "./hooks/useCart";
 
 function App() {
-  const initialCar = () => {
-    const localStorageCar = localStorage.getItem("car");
-
-    return localStorageCar ? JSON.parse(localStorageCar) : [];
-  };
-
-  const [data, setData] = useState(db);
-  const [car, setCar] = useState(initialCar);
-
-  const MAX_ITEMS = 5;
-  const MIN_ITEMS = 1;
-
-  useEffect(() => {
-    localStorage.setItem("car", JSON.stringify(car));
-  }, [car]);
-
-  function addToCar(item) {
-    const itemExists = car.findIndex((guitar) => guitar.id === item.id);
-
-    if (itemExists >= 0) {
-      // Elemento existe en el carrito
-      if (car[itemExists].quantity >= MAX_ITEMS) return;
-      const updateCar = [...car];
-      updateCar[itemExists].quantity++;
-      setCar(updateCar);
-    } else {
-      item.quantity = 1;
-      setCar((prevItem) => [...prevItem, item]);
-    }
-  }
-
-  function removeFromCar(id) {
-    setCar((prevItem) => prevItem.filter((guitar) => guitar.id !== id));
-  }
-
-  function increseQuantity(id) {
-    const updateCar = car.map((item) => {
-      if (item.id === id && item.quantity < MAX_ITEMS) {
-        return {
-          ...item,
-          quantity: item.quantity + 1,
-        };
-      }
-
-      return item;
-    });
-
-    setCar(updateCar);
-  }
-
-  function decreseQuantity(id) {
-    const updateCar = car.map((item) => {
-      if (item.id === id && item.quantity > MIN_ITEMS) {
-        return {
-          ...item,
-          quantity: item.quantity - 1,
-        };
-      }
-
-      return item;
-    });
-
-    setCar(updateCar);
-  }
-
-  function clearCar() {
-    setCar([]);
-  }
+  const {
+    data,
+    cart,
+    addTocart,
+    removeFromcart,
+    decreseQuantity,
+    increseQuantity,
+    clearcart,
+    isEmpty,
+    cartTotal,
+  } = useCart();
 
   return (
     <>
       <Header
-        car={car}
-        removeFromCar={removeFromCar}
+        cart={cart}
+        removeFromcart={removeFromcart}
         increseQuantity={increseQuantity}
         decreseQuantity={decreseQuantity}
-        clearCar={clearCar}
+        clearcart={clearcart}
+        isEmpty={isEmpty}
+        cartTotal={cartTotal}
       />
 
       <main className="container-xl mt-5">
@@ -88,12 +32,7 @@ function App() {
 
         <div className="row mt-5">
           {data.map((guitar) => (
-            <Guitar
-              key={guitar.id}
-              guitar={guitar}
-              setCar={setCar}
-              addToCar={addToCar}
-            />
+            <Guitar key={guitar.id} guitar={guitar} addTocart={addTocart} />
           ))}
         </div>
       </main>

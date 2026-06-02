@@ -1,4 +1,4 @@
-export default function Guitar({ guitar, addToCar }) {
+export default function Guitar({ guitar, addTocart }) {
   const { id, name, image, description, price } = guitar;
 
   return (
@@ -15,11 +15,11 @@ export default function Guitar({ guitar, addToCar }) {
         <p>{description}</p>
         <p className="fw-black text-primary fs-3">${price}</p>
         <button
-          onClick={() => addToCar(guitar)}
+          onClick={() => addTocart(guitar)}
           type="button"
           className="btn btn-dark w-100"
         >
-          Agregar al Carrito
+          Agregar al carrito
         </button>
       </div>
     </div>

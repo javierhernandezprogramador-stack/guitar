@@ -1,19 +1,14 @@
-import { useMemo } from "react";
+import { useCart } from "../hooks/useCart";
 
 export default function Header({
-  car,
-  removeFromCar,
+  cart,
+  removeFromcart,
   increseQuantity,
   decreseQuantity,
-  clearCar,
+  clearcart,
+  isEmpty,
+  cartTotal,
 }) {
-  // state derivado
-  const isEmpty = useMemo(() => car.length === 0, [car]);
-  const carTotal = useMemo(
-    () => car.reduce((total, item) => total + item.quantity * item.price, 0),
-    [car],
-  );
-
   return (
     <header className="py-5 header">
       <div className="container-xl">
@@ -51,7 +46,7 @@ export default function Header({
                         </tr>
                       </thead>
                       <tbody>
-                        {car.map((guitar) => (
+                        {cart.map((guitar) => (
                           <tr key={guitar.id}>
                             <td>
                               <img
@@ -83,7 +78,7 @@ export default function Header({
                               <button
                                 className="btn btn-danger"
                                 type="button"
-                                onClick={() => removeFromCar(guitar.id)}
+                                onClick={() => removeFromcart(guitar.id)}
                               >
                                 X
                               </button>
@@ -94,15 +89,15 @@ export default function Header({
                     </table>
 
                     <p className="text-end">
-                      Total pagar: <span className="fw-bold">${carTotal}</span>
+                      Total pagar: <span className="fw-bold">${cartTotal}</span>
                     </p>
                   </>
                 )}
                 <button
                   className="btn btn-dark w-100 mt-3 p-2"
-                  onClick={() => clearCar()}
+                  onClick={() => clearcart()}
                 >
-                  Vaciar Carrito
+                  Vaciar carrito
                 </button>
               </div>
             </div>
